@@ -51,7 +51,7 @@ void Ksnsr04tComponent::check_buffer_() {
       this->publish_state(centimeters);
     } else {
       char hex[96];
-      ESP_LOGW(TAG, "Invalid distance (%i) data read from sensor: %s", distance, format_hex_pretty_to(hex,this->buffer_).c_str());
+      ESP_LOGW(TAG, "Invalid distance (%i) data read from sensor: %s", distance, format_hex_pretty_to(hex,this->buffer_));
     }
   } else {
     ESP_LOGW(TAG, "checksum failed: %02x != %02x", checksum, this->buffer_[3]);
